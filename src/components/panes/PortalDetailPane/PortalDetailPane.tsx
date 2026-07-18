@@ -1,6 +1,7 @@
 import type { PortalData } from "../../../types/iitc/portal.ts";
 import { getTeamColor } from "../../../utils/color.ts";
 import { h } from "../../../utils/dom.ts";
+import PortalArtifacts from "./PortalArtifacts.tsx";
 import PortalHistory from "./PortalHistory.tsx";
 import PortalImage from "./PortalImage.tsx";
 import PortalLink from "./PortalLink.tsx";
@@ -48,6 +49,7 @@ const PortalDetailPane = ({ data, onCopy }: {
       }}
     >
       <PortalTitle data={data} teamColorHex={teamColorHex} />
+      <PortalArtifacts data={data} />
       <PortalImage data={data} />
       <PortalMods data={data} teamColorHex={teamColorHex} />
       <PortalResonators data={data} teamColorHex={teamColorHex} />
