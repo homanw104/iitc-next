@@ -69,6 +69,7 @@ interface PlayerLocation {
   billboard: Cesium.Billboard;
   currentLayerName: string;
   isFallbackPosition: boolean;
+  isClustered: boolean;
 }
 
 interface PlayerLocationCluster {
@@ -550,6 +551,7 @@ class PlayerActivityPlugin {
       billboard,
       currentLayerName: layerName,
       isFallbackPosition: lastEntityPosition.isFallbackPosition,
+      isClustered: false,
     };
   }
 
@@ -584,12 +586,10 @@ class PlayerActivityPlugin {
     primitive: PlayerLocation,
     entityPosition: EntityPosition,
   ): void {
-    const show = !entityPosition.isFallbackPosition;
     primitive.isFallbackPosition = entityPosition.isFallbackPosition;
     primitive.label.position = entityPosition.position;
     primitive.billboard.position = entityPosition.position;
-    primitive.label.show = show;
-    primitive.billboard.show = show;
+    updatePlayerLocationVisibility(primitive);
   }
 
   private removePlayerLocationPrimitive(primitive: PlayerLocation): void {
@@ -612,7 +612,7 @@ class PlayerActivityPlugin {
     const candidatesByLayerName = new Map<string, PlayerLocationClusterCandidate[]>();
 
     this.playerLocations.forEach((location) => {
-      setPlayerLocationClusterShow(location, !location.isFallbackPosition);
+      setPlayerLocationClustered(location, false);
 
       const candidate = this.createPlayerLocationClusterCandidate(location);
       if (!candidate) return;
@@ -660,7 +660,7 @@ class PlayerActivityPlugin {
 
       clusterCandidates.forEach((clusterCandidate) => {
         clusterCandidate.clustered = true;
-        setPlayerLocationClusterShow(clusterCandidate.location, false);
+        setPlayerLocationClustered(clusterCandidate.location, true);
       });
       this.showPlayerLocationCluster(clusterIndex, layerName, clusterCandidates);
       clusterIndex++;
@@ -695,7 +695,6 @@ class PlayerActivityPlugin {
     cluster.billboard.position = position;
     cluster.label.show = true;
     cluster.billboard.show = true;
-    setPlayerLocationClusterPrimitiveShow(cluster, true);
     this.applyPlayerLocationClusterStyle(cluster);
   }
 
@@ -776,7 +775,6 @@ class PlayerActivityPlugin {
       cluster.billboard.id = cluster.id;
       cluster.label.show = false;
       cluster.billboard.show = false;
-      setPlayerLocationClusterPrimitiveShow(cluster, false);
     }
   }
 
@@ -1006,18 +1004,17 @@ function isWindowPositionInCanvas(
     position.y <= canvas.clientHeight;
 }
 
-function setPlayerLocationClusterShow(location: PlayerLocation, show: boolean): void {
-  setClusterShow(location.label, show);
-  setClusterShow(location.billboard, show);
+function setPlayerLocationClustered(location: PlayerLocation, isClustered: boolean): void {
+  location.isClustered = isClustered;
+  updatePlayerLocationVisibility(location);
 }
 
-function setPlayerLocationClusterPrimitiveShow(cluster: PlayerLocationCluster, show: boolean): void {
-  setClusterShow(cluster.label, show);
-  setClusterShow(cluster.billboard, show);
-}
-
-function setClusterShow(primitive: Cesium.Label | Cesium.Billboard, show: boolean): void {
-  (primitive as Cesium.Label & Cesium.Billboard & { clusterShow: boolean }).clusterShow = show;
+function updatePlayerLocationVisibility(location: PlayerLocation): void {
+  // Keep these visibility reasons in plugin state. Cesium's private clusterShow
+  // can leak from pooled glyph billboards when a label's text is rebound.
+  const show = !location.isFallbackPosition && !location.isClustered;
+  location.label.show = show;
+  location.billboard.show = show;
 }
 
 function comparePlayerActivityTimestampDescending(a: PlayerActivityData, b: PlayerActivityData): number {
