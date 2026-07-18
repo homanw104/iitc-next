@@ -25,8 +25,10 @@ import aegisNovaBeaconUrl from "../../images/ornaments/peAEGISNOVA.png";
 import blackLivesMatterBeaconUrl from "../../images/ornaments/peBN_BLM.png";
 import enlightenedWinnerBeaconUrl from "../../images/ornaments/peBN_ENL_WINNER.png";
 import monsterHunterNowLogoBeaconUrl from "../../images/ornaments/peBN_MHN_LOGO.png";
+import monsterHunterNowPalicoBeaconUrl from "../../images/ornaments/peBN_MHN_PALICO.png";
 import peaceBeaconUrl from "../../images/ornaments/peBN_PEACE.png";
 import resistanceWinnerBeaconUrl from "../../images/ornaments/peBN_RES_WINNER.png";
+import tiedWinnerBeaconUrl from "../../images/ornaments/peBN_TIED_WINNER.png";
 import enlightenedBeaconUrl from "../../images/ornaments/peENL.png";
 import lookBeaconUrl from "../../images/ornaments/peLOOK.png";
 import magnusReawakensBeaconUrl from "../../images/ornaments/peMAGNUSRE.png";
@@ -94,9 +96,14 @@ const BEACON_ORNAMENT_URLS: Readonly<Record<string, string>> = {
   peAEGISNOVA: aegisNovaBeaconUrl,
   peBN_BLM: blackLivesMatterBeaconUrl,
   peBN_ENL_WINNER: enlightenedWinnerBeaconUrl,
+  "peBN_ENL_WINNER-60": enlightenedWinnerBeaconUrl,
   peBN_MHN_LOGO: monsterHunterNowLogoBeaconUrl,
+  peBN_MHN_PALICO: monsterHunterNowPalicoBeaconUrl,
   peBN_PEACE: peaceBeaconUrl,
   peBN_RES_WINNER: resistanceWinnerBeaconUrl,
+  "peBN_RES_WINNER-60": resistanceWinnerBeaconUrl,
+  peBN_TIED_WINNER: tiedWinnerBeaconUrl,
+  "peBN_TIED_WINNER-60": tiedWinnerBeaconUrl,
   peENL: enlightenedBeaconUrl,
   peLOOK: lookBeaconUrl,
   peMAGNUSRE: magnusReawakensBeaconUrl,
