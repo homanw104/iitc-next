@@ -1,4 +1,5 @@
 import AboutPane from "../components/panes/AboutPane/AboutPane.tsx";
+import GeneralSettingsPane from "../components/panes/GeneralSettingsPane/GeneralSettingsPane.tsx";
 import GoogleTilesSettingsPane from "../components/panes/GoogleTilesSettingsPane/GoogleTilesSettingsPane.tsx";
 import LoggingSettingsPane from "../components/panes/LoggingSettingsPane/LoggingSettingsPane.tsx";
 import PluginSettingsPane from "../components/panes/PluginSettingsPane/PluginSettingsPane.tsx";
@@ -92,11 +93,19 @@ export class ProfilePaneController {
     this.showPane(container, () => SettingsPane({
       onBack: () => this.showGameDetailPane(container),
       onClose: () => this.closeActivePane(),
+      onShowGeneralDetail: () => this.showGeneralDetailPane(container),
       onShowRenderQualityDetail: () => this.showRenderQualityDetailPane(container),
       onShowGoogleTilesDetail: () => this.showGoogleTilesDetailPane(container),
       onShowRefreshIntervalDetail: () => this.showRefreshIntervalDetailPane(container),
       onShowLoggingDetail: () => this.showLoggingDetailPane(container),
       onShowPluginDetail: () => this.showPluginDetailPane(container),
+    }));
+  }
+
+  private showGeneralDetailPane(container: HTMLElement) {
+    this.showPane(container, () => GeneralSettingsPane({
+      onBack: () => this.showSettingsDetailPane(container),
+      onClose: () => this.closeActivePane(),
     }));
   }
 

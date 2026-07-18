@@ -9,6 +9,9 @@ const LOG_TAG = "SettingsManager";
 const SETTINGS_STORAGE_KEY = "iitc-next-settings";
 
 export interface Settings {
+  general: {
+    refreshUponMove: boolean;
+  };
   logging: {
     recordLogs: boolean;
   };
@@ -30,6 +33,9 @@ export type RefreshIntervalMs = null | 10000 | 30000 | 60000 | 300000 | 600000 |
 export type CesiumRenderQuality = "performance" | "balanced" | "high" | "ultra";
 
 const DEFAULT_SETTINGS: Settings = {
+  general: {
+    refreshUponMove: false,
+  },
   logging: {
     recordLogs: false,
   },
@@ -59,6 +65,15 @@ export class SettingsManager {
 
   public getLogRecordingEnabled(): boolean {
     return this.settings.logging.recordLogs;
+  }
+
+  public getRefreshUponMoveEnabled(): boolean {
+    return this.settings.general.refreshUponMove;
+  }
+
+  public setRefreshUponMoveEnabled(refreshUponMove: boolean): void {
+    this.settings.general.refreshUponMove = refreshUponMove;
+    this.saveState();
   }
 
   public setLogRecordingEnabled(recordLogs: boolean): void {
@@ -110,6 +125,9 @@ export class SettingsManager {
     try {
       const parsed = JSON.parse(stored) as StoredSettings;
       this.settings = {
+        general: {
+          refreshUponMove: parsed.general?.refreshUponMove ?? DEFAULT_SETTINGS.general.refreshUponMove,
+        },
         logging: {
           recordLogs: parsed.logging?.recordLogs ?? DEFAULT_SETTINGS.logging.recordLogs,
         },

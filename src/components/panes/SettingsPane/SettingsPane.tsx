@@ -6,6 +6,7 @@ import SettingsItem from "./SettingsItem.tsx";
 const SettingsPane = ({
   onBack,
   onClose,
+  onShowGeneralDetail,
   onShowRenderQualityDetail,
   onShowGoogleTilesDetail,
   onShowRefreshIntervalDetail,
@@ -14,6 +15,7 @@ const SettingsPane = ({
 }: {
   onBack: () => void,
   onClose: () => void,
+  onShowGeneralDetail: () => void,
   onShowRenderQualityDetail: () => void,
   onShowGoogleTilesDetail: () => void,
   onShowRefreshIntervalDetail: () => void,
@@ -54,6 +56,11 @@ const SettingsPane = ({
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+        <SettingsItem
+          title="General"
+          description="Configure general behaviors."
+          onClick={() => onShowGeneralDetail()}
+        />
         <SettingsItem
           title="Render Quality"
           description="Control overall Cesium visual quality."
