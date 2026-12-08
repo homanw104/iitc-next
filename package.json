@@ -15,26 +15,27 @@
     "cap:open:ios": "cap open ios"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.64.0",
-    "@typescript-eslint/parser": "^8.64.0",
-    "eslint": "^10.7.0",
-    "globals": "^17.7.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "jiti": "^2.7.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.64.0",
-    "vite": "^8.1.5",
-    "vite-plugin-monkey": "^8.0.6"
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.1.7",
+    "vite-plugin-monkey": "^8.1.1"
   },
   "private": true,
   "type": "module",
   "dependencies": {
-    "@capacitor/android": "^8.4.2",
-    "@capacitor/ios": "^8.4.2",
-    "@capacitor/cli": "^8.4.2",
-    "@capacitor/core": "^8.4.2",
-    "@capacitor/preferences": "^8.0.1",
-    "cesium": "^1.143.0",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/preferences": "^9.0.2",
+    "cesium": "^1.148.1",
     "polygon-clipping": "^0.15.7"
+  },
+  "allowScripts": {
+    "fsevents": false
   }
 }
