@@ -1,7 +1,7 @@
 import { h } from "../../utils/dom.ts";
 import LoginActions from "./LoginActions.tsx";
 
-const LoginContent = (): HTMLElement => {
+const LoginContent = ({ signInUrl }: { signInUrl: string }): HTMLElement => {
   return (
     <main
       style={{
@@ -25,7 +25,7 @@ const LoginContent = (): HTMLElement => {
       >
         Welcome to Ingress!
       </h1>
-      <LoginActions />
+      <LoginActions signInUrl={signInUrl} />
     </main>
   ) as HTMLElement;
 };

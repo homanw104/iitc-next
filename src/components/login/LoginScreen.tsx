@@ -1,7 +1,7 @@
 import { h } from "../../utils/dom.ts";
 import LoginContainer from "./LoginContainer.tsx";
 
-const LoginScreen = (): HTMLElement => {
+const LoginScreen = ({ signInUrl }: { signInUrl: string }): HTMLElement => {
   return (
     <div
       id="iitc-next-login-screen"
@@ -19,7 +19,7 @@ const LoginScreen = (): HTMLElement => {
         color: "#59fbea",
       }}
     >
-      <LoginContainer />
+      <LoginContainer signInUrl={signInUrl} />
     </div>
   ) as HTMLElement;
 };

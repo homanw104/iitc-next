@@ -147,6 +147,6 @@ function isArkScript(src: string): boolean {
   }
 }
 
-if (location.pathname !== "/signinhandler") {
+if (!location.pathname.startsWith("/signinhandler")) {
   disableVanillaLoadHandlers();
 }

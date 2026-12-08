@@ -36,6 +36,7 @@ public final class IITCUrlPolicy {
         // only auth/session hosts should remain in the in-app WebView popup.
         return isIntelHost(uri)
             || isGoogleHost(host)
+            || host.equals("login.ingress.com")
             || host.equals("googleusercontent.com")
             || host.endsWith(".googleusercontent.com")
             || host.equals("gstatic.com")

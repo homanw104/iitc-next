@@ -40,11 +40,11 @@ public class IITCPopupHandler extends BridgeWebChromeClient {
         this.activity = activity;
     }
 
-    private void completeIntelReturn(String url) {
+    private void completeIntelReturn(String url, boolean replaceSignInHandlerWithMap) {
         CookieManager.getInstance().flush();
         dismissAllPopups();
         Uri uri = Uri.parse(url);
-        if (IITCUrlPolicy.isIntelSignInHandler(uri)) {
+        if (replaceSignInHandlerWithMap && IITCUrlPolicy.isIntelSignInHandler(uri)) {
             activity.openIntelMap();
         } else {
             activity.openMainWebViewUrl(url);
@@ -99,7 +99,7 @@ public class IITCPopupHandler extends BridgeWebChromeClient {
                 }
 
                 if (IITCUrlPolicy.isIntelHost(uri) && "GET".equalsIgnoreCase(request.getMethod())) {
-                    completeIntelReturn(uri.toString());
+                    completeIntelReturn(uri.toString(), false);
                     return true;
                 }
 
@@ -116,7 +116,7 @@ public class IITCPopupHandler extends BridgeWebChromeClient {
                 super.onPageFinished(view, url);
                 Uri uri = Uri.parse(url);
                 if (IITCUrlPolicy.isIntelHost(uri)) {
-                    completeIntelReturn(url);
+                    completeIntelReturn(url, true);
                 }
             }
         };

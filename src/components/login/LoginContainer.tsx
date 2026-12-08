@@ -3,7 +3,7 @@ import SplashDivider from "../splash/SplashDivider.tsx";
 import SplashTitle from "../splash/SplashTitle.tsx";
 import LoginContent from "./LoginContent.tsx";
 
-const LoginContainer = (): HTMLElement => {
+const LoginContainer = ({ signInUrl }: { signInUrl: string }): HTMLElement => {
   return (
     <div
       style={{
@@ -21,7 +21,7 @@ const LoginContainer = (): HTMLElement => {
     >
       <SplashTitle />
       <SplashDivider />
-      <LoginContent />
+      <LoginContent signInUrl={signInUrl} />
     </div>
   ) as HTMLElement;
 };
