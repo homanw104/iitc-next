@@ -6,6 +6,7 @@ import * as Cesium from "cesium";
 import cartoDBDarkMatterIconUrl from "../../images/imageryProviders/CartoDBDarkMatter.png";
 import cartoDBPositronIconUrl from "../../images/imageryProviders/CartoDBPositron.png";
 
+const CARTO_API_KEY = "cb1_5n68_1_9aadd8e4b761454efacce69f";
 const CARTO_ATTRIBUTION =
   "Map data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, " +
   "&copy; <a href=\"https://carto.com/attributions\">CARTO</a>";
@@ -19,7 +20,7 @@ export function createCartoBaseLayerViewModels(): Cesium.ProviderViewModel[] {
       category: "Carto",
       creationFunction: () => {
         return new Cesium.UrlTemplateImageryProvider({
-          url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
+          url: `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`,
           subdomains: "abcd",
           maximumLevel: 20,
           credit: CARTO_ATTRIBUTION,
@@ -33,7 +34,7 @@ export function createCartoBaseLayerViewModels(): Cesium.ProviderViewModel[] {
       category: "Carto",
       creationFunction: () => {
         return new Cesium.UrlTemplateImageryProvider({
-          url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
+          url: `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`,
           subdomains: "abcd",
           maximumLevel: 20,
           credit: CARTO_ATTRIBUTION,
