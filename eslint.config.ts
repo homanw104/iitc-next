@@ -33,6 +33,6 @@ export default defineConfig(
     },
   },
   {
-    ignores: ["dist/", "old/", "android/", "ios/"],
+    ignores: ["dist/", "old/", "android/", "ios/", "workspace/"],
   },
 );
