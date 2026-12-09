@@ -10,13 +10,24 @@ final class IITCNativeHttpClient {
     private let session: URLSession
     private let lock = NSLock()
     private var activeTasks: [String: URLSessionDataTask] = [:]
+    private var taskMetadata: [Int: (id: String, fallbackUrl: String)] = [:]
     private var cancelledIds: Set<String> = []
 
     init(webView: WKWebView) {
         self.webView = webView
         let configuration = URLSessionConfiguration.ephemeral
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
-        self.session = URLSession(configuration: configuration)
+
+        let delegate = StreamingSessionDelegate(maxResponseBytes: Self.maxResponseBytes)
+        // Use a dedicated delegate object so URLSession's strong delegate reference does not retain self.
+        self.session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
+        delegate.onComplete = { [weak self] taskIdentifier, data, response, error in
+            self?.handleTaskCompletion(taskIdentifier: taskIdentifier, data: data, response: response, error: error)
+        }
+    }
+
+    deinit {
+        session.invalidateAndCancel()
     }
 
     func request(_ requestJson: String) {
@@ -24,7 +35,9 @@ final class IITCNativeHttpClient {
         do {
             parsedRequest = try parseAndValidateRequest(requestJson)
         } catch {
+            #if DEBUG
             print("IITCNativeHttpClient: Rejected native HTTP request: \(error.localizedDescription)")
+            #endif
             let fallbackId = extractRequestId(requestJson)
             if !fallbackId.isEmpty {
                 dispatchError(id: fallbackId, eventName: "error", message: error.localizedDescription)
@@ -45,49 +58,8 @@ final class IITCNativeHttpClient {
             urlRequest.httpBody = body.data(using: .utf8)
         }
 
-        let requestId = parsedRequest.id
-        let task = session.dataTask(with: urlRequest) { [weak self] data, response, error in
-            guard let self = self else { return }
-
-            let wasCancelled = self.finishTask(id: requestId)
-            if wasCancelled {
-                return
-            }
-
-            if let error = error as NSError? {
-                if error.domain == NSURLErrorDomain && error.code == NSURLErrorCancelled {
-                    return
-                }
-                let eventName = (error.domain == NSURLErrorDomain && error.code == NSURLErrorTimedOut) ? "timeout" : "error"
-                self.dispatchError(id: requestId, eventName: eventName, message: error.localizedDescription)
-                return
-            }
-
-            let responseData = data ?? Data()
-            if responseData.count > Self.maxResponseBytes {
-                self.dispatchError(id: requestId, eventName: "error", message: "Native HTTP response is too large")
-                return
-            }
-
-            let httpResponse = response as? HTTPURLResponse
-            let status = httpResponse?.statusCode ?? 0
-            let statusText = httpResponse.map { HTTPURLResponse.localizedString(forStatusCode: $0.statusCode) } ?? ""
-            let finalUrl = response?.url?.absoluteString ?? parsedRequest.url.absoluteString
-            let responseHeaders = Self.formatResponseHeaders(httpResponse?.allHeaderFields ?? [:])
-            let mimeType = Self.extractMimeType(from: httpResponse)
-
-            let payload: [String: Any] = [
-                "status": status,
-                "statusText": statusText,
-                "finalUrl": finalUrl,
-                "responseHeaders": responseHeaders,
-                "mimeType": mimeType,
-                "bodyBase64": responseData.base64EncodedString()
-            ]
-            self.dispatch(id: requestId, eventName: "load", payload: payload)
-        }
-
-        registerTask(task, id: requestId)
+        let task = session.dataTask(with: urlRequest)
+        registerTask(task, id: parsedRequest.id, fallbackUrl: parsedRequest.url.absoluteString)
         task.resume()
     }
 
@@ -100,19 +72,67 @@ final class IITCNativeHttpClient {
         task?.cancel()
     }
 
-    private func registerTask(_ task: URLSessionDataTask, id: String) {
+    private func handleTaskCompletion(taskIdentifier: Int, data: Data?, response: URLResponse?, error: Error?) {
+        guard let completionInfo = finishTask(taskIdentifier: taskIdentifier) else {
+            return
+        }
+        if completionInfo.wasCancelled {
+            return
+        }
+
+        let requestId = completionInfo.id
+        if let nativeError = error as? IITCNativeHttpClientError {
+            dispatchError(id: requestId, eventName: "error", message: nativeError.localizedDescription)
+            return
+        }
+
+        if let error = error as NSError? {
+            if error.domain == NSURLErrorDomain && error.code == NSURLErrorCancelled {
+                return
+            }
+            let eventName = (error.domain == NSURLErrorDomain && error.code == NSURLErrorTimedOut) ? "timeout" : "error"
+            dispatchError(id: requestId, eventName: eventName, message: error.localizedDescription)
+            return
+        }
+
+        let responseData = data ?? Data()
+        let httpResponse = response as? HTTPURLResponse
+        let status = httpResponse?.statusCode ?? 0
+        let statusText = httpResponse.map { HTTPURLResponse.localizedString(forStatusCode: $0.statusCode) } ?? ""
+        let finalUrl = response?.url?.absoluteString ?? completionInfo.fallbackUrl
+        let responseHeaders = Self.formatResponseHeaders(httpResponse?.allHeaderFields ?? [:])
+        let mimeType = Self.extractMimeType(from: httpResponse)
+
+        let payload: [String: Any] = [
+            "status": status,
+            "statusText": statusText,
+            "finalUrl": finalUrl,
+            "responseHeaders": responseHeaders,
+            "mimeType": mimeType,
+            "bodyBase64": responseData.base64EncodedString()
+        ]
+        dispatch(id: requestId, eventName: "load", payload: payload)
+    }
+
+    private func registerTask(_ task: URLSessionDataTask, id: String, fallbackUrl: String) {
         lock.lock()
         cancelledIds.remove(id)
         activeTasks[id] = task
+        taskMetadata[task.taskIdentifier] = (id: id, fallbackUrl: fallbackUrl)
         lock.unlock()
     }
 
-    private func finishTask(id: String) -> Bool {
+    private func finishTask(taskIdentifier: Int) -> (id: String, fallbackUrl: String, wasCancelled: Bool)? {
         lock.lock()
-        activeTasks.removeValue(forKey: id)
-        let wasCancelled = cancelledIds.remove(id) != nil
-        lock.unlock()
-        return wasCancelled
+        defer { lock.unlock() }
+        guard let metadata = taskMetadata.removeValue(forKey: taskIdentifier) else {
+            return nil
+        }
+        if activeTasks[metadata.id]?.taskIdentifier == taskIdentifier {
+            activeTasks.removeValue(forKey: metadata.id)
+        }
+        let wasCancelled = cancelledIds.remove(metadata.id) != nil
+        return (id: metadata.id, fallbackUrl: metadata.fallbackUrl, wasCancelled: wasCancelled)
     }
 
     private func parseAndValidateRequest(_ requestJson: String) throws -> NativeRequest {
@@ -259,5 +279,85 @@ final class IITCNativeHttpClient {
                 return message
             }
         }
+    }
+}
+
+private final class StreamingSessionDelegate: NSObject, URLSessionDataDelegate {
+    private let maxResponseBytes: Int
+    private let lock = NSLock()
+    private var buffers: [Int: Data] = [:]
+    private var responses: [Int: URLResponse] = [:]
+    private var oversizedTasks: Set<Int> = []
+    var onComplete: ((Int, Data?, URLResponse?, Error?) -> Void)?
+
+    init(maxResponseBytes: Int) {
+        self.maxResponseBytes = maxResponseBytes
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+        let taskId = dataTask.taskIdentifier
+        var isOversized = false
+        lock.lock()
+        responses[taskId] = response
+        if response.expectedContentLength > Int64(maxResponseBytes) {
+            oversizedTasks.insert(taskId)
+            isOversized = true
+        }
+        lock.unlock()
+
+        completionHandler(isOversized ? .cancel : .allow)
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        let taskId = dataTask.taskIdentifier
+        var exceededLimit = false
+
+        lock.lock()
+        if oversizedTasks.contains(taskId) {
+            lock.unlock()
+            return
+        }
+        let currentCount = buffers[taskId]?.count ?? 0
+        if currentCount + data.count > maxResponseBytes {
+            oversizedTasks.insert(taskId)
+            buffers.removeValue(forKey: taskId)
+            exceededLimit = true
+        } else {
+            if buffers[taskId] == nil {
+                buffers[taskId] = data
+            } else {
+                buffers[taskId]?.append(data)
+            }
+        }
+        lock.unlock()
+
+        if exceededLimit {
+            dataTask.cancel()
+        }
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        let taskId = task.taskIdentifier
+
+        lock.lock()
+        let buffer = buffers.removeValue(forKey: taskId)
+        let response = responses.removeValue(forKey: taskId)
+        let isOversized = oversizedTasks.remove(taskId) != nil
+        let callback = onComplete
+        lock.unlock()
+
+        if isOversized {
+            callback?(taskId, nil, response, IITCNativeHttpClientError.responseTooLarge)
+        } else {
+            callback?(taskId, buffer, response, error)
+        }
+    }
+}
+
+private enum IITCNativeHttpClientError: LocalizedError {
+    case responseTooLarge
+
+    var errorDescription: String? {
+        return "Native HTTP response is too large"
     }
 }

@@ -26,9 +26,11 @@ class IITCNativeInterface: NSObject, WKScriptMessageHandler, CLLocationManagerDe
 
         switch command {
         case "log":
+            #if DEBUG
             if let msg = body["msg"] as? String {
                 print("IITC-Next JS Log: \(msg)")
             }
+            #endif
         case "getCurrentPosition":
             getCurrentPosition()
         case "saveFile":
@@ -109,7 +111,9 @@ class IITCNativeInterface: NSObject, WKScriptMessageHandler, CLLocationManagerDe
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         locationManager.stopUpdatingLocation()
+        #if DEBUG
         print("IITC-Next: Location error: \(error)")
+        #endif
 
         let nsError = error as NSError
         let code = (nsError.domain == kCLErrorDomain && nsError.code == CLError.denied.rawValue)
@@ -153,7 +157,9 @@ class IITCNativeInterface: NSObject, WKScriptMessageHandler, CLLocationManagerDe
 
                 Self.topmostViewController()?.present(activityViewController, animated: true, completion: nil)
             } catch {
+                #if DEBUG
                 print("IITC-Next: Error saving file: \(error)")
+                #endif
             }
         }
     }

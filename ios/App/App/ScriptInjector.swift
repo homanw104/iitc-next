@@ -17,7 +17,9 @@ class ScriptInjector {
                 parseMetadata(script: loaded)
                 return
             } catch {
+                #if DEBUG
                 print("IITC-Next: Error loading userscript: \(error)")
+                #endif
             }
         }
 
@@ -28,7 +30,9 @@ class ScriptInjector {
             userScript = loaded
             parseMetadata(script: loaded)
         } catch {
+            #if DEBUG
             print("IITC-Next: Error loading userscript from alternate path: \(error)")
+            #endif
         }
     }
 

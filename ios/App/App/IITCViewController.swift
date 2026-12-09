@@ -13,10 +13,6 @@ class IITCViewController: CAPBridgeViewController, WKUIDelegate {
     private weak var popupWebView: WKWebView?
     private lazy var safariUserAgent: String = Self.buildSafariUserAgent()
 
-    deinit {
-        webView?.configuration.userContentController.removeScriptMessageHandler(forName: "IITC_Native")
-    }
-
     override func viewDidLoad() {
         scriptInjector.loadUserScript()
         super.viewDidLoad()
@@ -87,7 +83,6 @@ class IITCViewController: CAPBridgeViewController, WKUIDelegate {
 
         // Keep auth pages on the mobile Safari code path instead of the embedded-webview code path.
         webView.customUserAgent = safariUserAgent
-        UserDefaults.standard.register(defaults: ["UserAgent": safariUserAgent])
         setNianticCookie(in: webView.configuration.websiteDataStore)
 
         return webView
@@ -167,9 +162,13 @@ class IITCViewController: CAPBridgeViewController, WKUIDelegate {
                 UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 return nil
             }
+            #if DEBUG
             print("Creating popup webview for URL: \(url.absoluteString)")
+            #endif
         } else {
+            #if DEBUG
             print("Creating popup webview with no initial URL (about:blank)")
+            #endif
         }
 
         let previousPopup = popupViewController
@@ -269,7 +268,7 @@ class IITCViewController: CAPBridgeViewController, WKUIDelegate {
             .path: "/",
             .name: "_ncc",
             .value: "0",
-            .secure: "TRUE",
+            .secure: true,
             .expires: Date(timeIntervalSinceNow: 31536000)
         ]
 
@@ -416,12 +415,16 @@ extension IITCViewController: WKNavigationDelegate {
 
         let scheme = (url.scheme ?? "").lowercased()
         let isMainFrame = navigationAction.targetFrame == nil || navigationAction.targetFrame?.isMainFrame == true
+        #if DEBUG
         print("Deciding policy for URL: \(url.absoluteString)")
+        #endif
 
         if !IITCUrlPolicy.isWebURL(url) {
             if isMainFrame {
                 if UIApplication.shared.canOpenURL(url) {
+                    #if DEBUG
                     print("Opening external app for scheme: \(scheme)")
+                    #endif
                     UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 }
                 if webView == popupWebView {
