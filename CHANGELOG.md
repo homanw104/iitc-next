@@ -1,6 +1,15 @@
 # Changelog
 
-## 2.4.0
+## v2.4.1
+
+* Support new OAuth flow for signing in
+* Added more beacon ornaments
+* Added artifact detail display in portal detail pane
+* Added an option to refresh upon moving
+* Fixed CartoDB layers by adding a free API key
+* Fixed possible display glitches from player activity plugin
+
+## v2.4.0
 
 * Huge improvements in performance
 * Added touchpad zoom gesture support
@@ -8,7 +17,7 @@
 * Improved label text readability
 * Other minor improvements
 
-## 2.3.0
+## v2.3.0
 
 * Added new map tiles options
 * Added map provider credits on screen
@@ -23,19 +32,19 @@
 * Fixed the error that would happen when the user logs in
 * Other minor improvements
 
-## 2.2.2
+## v2.2.2
 
 * Improved label display and hide sequence
 * Fixed the portal detail pane not showing details
 * Other minor improvements
 
-## 2.2.1
+## v2.2.1
 
 * Improved the responsiveness of the splash screen
 * Fixed the splash screen not showing messages when using default settings
 * Other minor improvements
 
-## 2.2.0
+## v2.2.0
 
 * Added a splash screen for initial loading
 * Added total conversion of the login page
@@ -50,7 +59,7 @@
 * Other performance improvements
 * Other minor improvements
  
-## 2.1.0
+## v2.1.0
 
 * Added fullscreen (edge-to-edge) support
 * Added quality options for Google 3D Tiles
@@ -60,7 +69,7 @@
 * Fixed zooming and tilting pierced through the ground
 * Other minor improvements
 
-## 2.0.0
+## v2.0.0
 
 * Added Google 3D terrain tiles option, just like Google Earth
 * Removed tilt degree limitations, now you can set tilt to any degree
@@ -71,7 +80,7 @@
 * Fixed clicking on portals not responding by increasing the pan gesture threshold
 * Fixed fields not showing on complex 3D terrain
 
-## 1.5.0
+## v1.5.0
 
 * Added about pane
 * Added settings pane
@@ -83,18 +92,18 @@
 * Fixed player's latest activity showing at the wrong end
 * Fixed the player activity trail by disabling detection on fields and links destruction
 
-## 1.4.2
+## v1.4.2
 
 * Fixed tiles not loading when the user login for the first time
 * Signed the app bundle for Android
 
-## 1.4.0
+## v1.4.0
 
 * Clamped everything to the ground
 * Everything is rendered correctly with terrain on
 * Highlight Draw Lines and Delete Lines icon when they are active
 
-## 1.3.0
+## v1.3.0
 
 * Added Cross Lines plugin
 * Added Done Lines plugin
@@ -103,7 +112,7 @@
 * Draw lines plugin now ignores touch gestures
 * Fixed portal detail pane not showing details
 
-## 1.2.0
+## v1.2.0
 
 * Improved performance
 * Added iOS project support
@@ -113,7 +122,7 @@
 * Fixed undefined portal image requests
 * Other minor improvements
 
-## 1.1.0
+## v1.1.0
 
 * Added "Draw Lines" plugin with import/export
 * Base layer chooser now remembers your choice
@@ -125,7 +134,7 @@
 * Fixed Player Activity plugin tooltips distorted at the right screen edge
 * Other minor improvements
 
-## 1.0.3
+## v1.0.3
 
 * Player Activity Plugin: Added hover for detail
 * Player Activity Plugin: Improved clustering logic
@@ -133,7 +142,7 @@
 * Disabled the cookie consent dialog when initiating the app
 * UI components refactor and other improvements
 
-## 1.0.2
+## v1.0.2
 
 * Added the "Get Location" button
 * Added plugin support (currently only for browser)
@@ -142,7 +151,7 @@
 * Update Gaode map tiles API
 * Refactor and other improvements
 
-## 1.0.1
+## v1.0.1
 
 * Added comm detail pane
 * Added game detail pane
@@ -150,7 +159,7 @@
 * Improved copy intel link functionality
 * Fixed the hardcoded useragent when logging in
 
-## 1.0.0
+## v1.0.0
 
 * Added Android support
 * Added Gaode map imagery options
