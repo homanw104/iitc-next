@@ -1,5 +1,5 @@
 /**
- * Config for build with capacitor android.
+ * Config for building mobile apps with Capacitor.
  */
 
 import type { CapacitorConfig } from "@capacitor/cli";
