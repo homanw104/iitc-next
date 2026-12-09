@@ -10,6 +10,9 @@
 		000000012DB10000 /* IITCViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000012DB10001 /* IITCViewController.swift */; };
 		000000022DB10000 /* IITCNativeInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000022DB10001 /* IITCNativeInterface.swift */; };
 		000000032DB10000 /* ScriptInjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000032DB10001 /* ScriptInjector.swift */; };
+		000000042DB10000 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000042DB10001 /* SceneDelegate.swift */; };
+		000000052DB10000 /* IITCUrlPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000052DB10001 /* IITCUrlPolicy.swift */; };
+		000000062DB10000 /* IITCNativeHttpClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000062DB10001 /* IITCNativeHttpClient.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
@@ -24,6 +27,9 @@
 		000000012DB10001 /* IITCViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IITCViewController.swift; sourceTree = "<group>"; };
 		000000022DB10001 /* IITCNativeInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IITCNativeInterface.swift; sourceTree = "<group>"; };
 		000000032DB10001 /* ScriptInjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptInjector.swift; sourceTree = "<group>"; };
+		000000042DB10001 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		000000052DB10001 /* IITCUrlPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IITCUrlPolicy.swift; sourceTree = "<group>"; };
+		000000062DB10001 /* IITCNativeHttpClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IITCNativeHttpClient.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -71,6 +77,9 @@
 				000000012DB10001 /* IITCViewController.swift */,
 				000000022DB10001 /* IITCNativeInterface.swift */,
 				000000032DB10001 /* ScriptInjector.swift */,
+				000000042DB10001 /* SceneDelegate.swift */,
+				000000052DB10001 /* IITCUrlPolicy.swift */,
+				000000062DB10001 /* IITCNativeHttpClient.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
@@ -167,6 +176,9 @@
 				000000012DB10000 /* IITCViewController.swift in Sources */,
 				000000022DB10000 /* IITCNativeInterface.swift in Sources */,
 				000000032DB10000 /* ScriptInjector.swift in Sources */,
+				000000042DB10000 /* SceneDelegate.swift in Sources */,
+				000000052DB10000 /* IITCUrlPolicy.swift in Sources */,
+				000000062DB10000 /* IITCNativeHttpClient.swift in Sources */,
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -317,7 +329,6 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 2.4.0;
-				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = world.homans.iitcnext;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;

@@ -29,9 +29,6 @@ const config: CapacitorConfig = {
     allowMixedContent: true,
   },
   plugins: {
-    CapacitorCookies: {
-      enabled: true,
-    },
     SystemBars: {
       insetsHandling: "disable",
       style: "DARK",
