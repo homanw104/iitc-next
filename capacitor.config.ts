@@ -10,7 +10,6 @@ const config: CapacitorConfig = {
   webDir: "dist",
   server: {
     url: "https://intel.ingress.com",
-    cleartext: true,
     allowNavigation: [
       "intel.ingress.com",
       "*.ingress.com",

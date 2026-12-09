@@ -18,7 +18,6 @@ android {
     defaultConfig {
         applicationId "world.homans.iitcnext"
         minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode appVersionCode
         versionName appVersionName
         aaptOptions {
@@ -36,12 +35,6 @@ android {
     }
 }
 
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
-    }
-}
-
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation libs.androidx.appcompat
@@ -50,7 +43,6 @@ dependencies {
     implementation libs.androidx.browser.dep
     implementation libs.androidx.webkit
     implementation project(':capacitor-android')
-    implementation project(':capacitor-cordova-android-plugins')
 }
 
 apply from: 'capacitor.build.gradle'

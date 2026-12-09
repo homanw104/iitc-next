@@ -99,7 +99,7 @@ public class ScriptInjector {
             int cesiumJsIndex = requireUrl.lastIndexOf("/Cesium.js");
             if (cesiumJsIndex >= 0) return requireUrl.substring(0, cesiumJsIndex + 1);
         }
-        return "https://cdn.jsdelivr.net/npm/cesium@1.142.0/Build/Cesium/";
+        return "https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/";
     }
 
     private String toJsonArray(List<String> values) {

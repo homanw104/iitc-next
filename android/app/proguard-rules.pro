@@ -25,9 +25,3 @@
     @com.getcapacitor.PluginMethod public <methods>;
 }
 -keep public class * extends com.getcapacitor.Plugin { *; }
-
-# Cordova plugins rules
--keep public class * extends org.apache.cordova.* {
-    public <methods>;
-    public <fields>;
-}

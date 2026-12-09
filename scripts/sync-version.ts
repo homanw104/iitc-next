@@ -55,12 +55,14 @@ const cesiumCssUrl = `${cesiumBaseUrl}Widgets/widgets.css`;
 
 // Update Cesium versions in the script injectors in the iOS project
 const iosScriptInjector = readFileSync(iosScriptInjectorPath, "utf8")
+  .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/cesium@[^"]+\/Build\/Cesium\/(?=")/g, cesiumBaseUrl)
   .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/cesium@[^"]+\/Build\/Cesium\/Cesium\.js/g, cesiumJsUrl)
   .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/cesium@[^"]+\/Build\/Cesium\/Widgets\/widgets\.css/g, cesiumCssUrl);
 writeFileSync(iosScriptInjectorPath, iosScriptInjector);
 
 // Update Cesium versions in the script injectors in the Android project
 const androidScriptInjector = readFileSync(androidScriptInjectorPath, "utf8")
+  .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/cesium@[^"]+\/Build\/Cesium\/(?=")/g, cesiumBaseUrl)
   .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/cesium@[^"]+\/Build\/Cesium\/Cesium\.js/g, cesiumJsUrl)
   .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/cesium@[^"]+\/Build\/Cesium\/Widgets\/widgets\.css/g, cesiumCssUrl);
 writeFileSync(androidScriptInjectorPath, androidScriptInjector);
